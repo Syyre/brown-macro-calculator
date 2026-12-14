@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col px-6">
@@ -18,6 +20,11 @@ export default function Home() {
       </section>
 
       {/* Bottom Button */}
+      <footer className="flex justify-center pb-16">
+        <Button className="bg-[#F8F5EF] text-[#254F3D] hover:bg-[#E0DCD4] hover:text-[#254F3D] w-lg">
+          Get Started!
+        </Button>
+      </footer>
     </main>
   );
 }
