@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { LoginForm } from "@/components/login-form";
+import { AuthForm } from "@/components/auth-form";
 
 // TODO:
 // Currently takes values from the query string and calculates maintenance calories. In the future
@@ -17,7 +17,7 @@ export default function Home() {
           plans.
         </h2>
       </section>
-      <LoginForm></LoginForm>
+      <AuthForm />
 
       {/* <Button
         className="absolute top-1/2 left-1/2 h-16 w-lg max-w-[calc(100%-3rem)] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-[#F8F5EF] text-xl text-[#254F3D] hover:bg-[#E0DCD4] hover:text-[#254F3D] md:h-20 md:text-2xl"
