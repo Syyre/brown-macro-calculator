@@ -1,30 +1,29 @@
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col px-6">
-      <header className="pt-12 text-center">
-        <h2 className="text-6xl font-medium tracking-wide text-[#F8F5EF]">
+    <main className="relative flex min-h-screen flex-col items-center px-6 pt-16 pb-16 md:pt-24">
+      {/* <header className="w-full text-center">
+        <h1 className="text-5xl font-medium tracking-wide text-[#F8F5EF] md:text-6xl">
           Brown Macro Calculator
-        </h2>
-      </header>
+        </h1>
+      </header> */}
 
-      {/* Main Content */}
-      <section className="flex flex-1 items-center justify-center">
-        <div className="w-full max-w-3xl">
-          <h2 className="text-3xl font-normal leading-tight tracking-wide ">
-            Calculate your maintenance calories and discover personalised meal
-            plans.
-          </h2>
-        </div>
+      <section className="mt-16 flex w-full max-w-3xl flex-col items-center text-center md:mt-24">
+        <h2 className="text-2xl font-normal leading-tight tracking-wide md:text-3xl">
+          Calculate your maintenance calories and discover personalised meal
+          plans.
+        </h2>
       </section>
 
-      {/* Bottom Button */}
-      <footer className="flex justify-center pb-16">
-        <Button className="bg-[#F8F5EF] text-[#254F3D] hover:bg-[#E0DCD4] hover:text-[#254F3D] w-lg">
-          Get Started!
-        </Button>
-      </footer>
+      <Button
+        className="absolute top-1/2 left-1/2 h-16 w-lg max-w-[calc(100%-3rem)] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-[#F8F5EF] text-xl text-[#254F3D] hover:bg-[#E0DCD4] hover:text-[#254F3D] md:h-20 md:text-2xl"
+        nativeButton={false}
+        render={<Link href="/calculator" />}
+      >
+        Get Started!
+      </Button>
     </main>
   );
 }
