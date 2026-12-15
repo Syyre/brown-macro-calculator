@@ -1,6 +1,12 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+// TODO:
+// Currently takes values from the query string and calculates maintenance calories. In the future
+// we will add a database to store user data and meal plans, and this page will display the user's maintenance calories and meal plans based on their profile. For now, it just calculates maintenance calories based on the query string parameters.
+// TODO:
+// Add a login page and user authentication. This will allow users to save their data and meal plans, and access them from any device. We will use NextAuth.js for authentication, and store user data in a database (e.g. PostgreSQL or MongoDB).
+
 export default function Home() {
   return (
     <main className="relative flex min-h-screen flex-col items-center px-6 pt-16 pb-16 md:pt-24">
