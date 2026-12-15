@@ -75,12 +75,8 @@ export default function Results({ searchParams }: PageProps<"/results">) {
         </Suspense>
       </section>
 
-      <Button
-        className="mt-20 h-16 w-lg max-w-[calc(100%-3rem)] rounded-xl bg-[#F8F5EF] text-xl text-[#254F3D] hover:bg-[#E0DCD4] hover:text-[#254F3D] md:h-20 md:text-2xl"
-        nativeButton={false}
-        render={<Link href="/calculator" />}
-      >
-        Back to calculator
+      <Button className="mt-20 h-16 w-lg max-w-[calc(100%-3rem)] rounded-xl bg-[#E5A65A] hover:bg-[#EDBB80] transition-colors text-xl text-[#302619]  md:h-20 md:text-2xl">
+        View Meal Plans
       </Button>
     </main>
   );
