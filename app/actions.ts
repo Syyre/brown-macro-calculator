@@ -3,14 +3,27 @@
 import { redirect } from "next/navigation";
 
 import { Prisma } from "@/app/generated/prisma/client";
+import { hashPassword, verifyPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 
-export type SignupState = { error: string } | null;
+export type AuthState = { error: string } | null;
+
+// Logs only the code or name: Prisma's messages can include submitted values.
+function logFailure(label: string, error: unknown) {
+  console.error(
+    label,
+    error instanceof Prisma.PrismaClientKnownRequestError
+      ? error.code
+      : error instanceof Error
+        ? error.name
+        : "unknown error",
+  );
+}
 
 export async function signup(
-  _previousState: SignupState,
+  _previousState: AuthState,
   formData: FormData,
-): Promise<SignupState> {
+): Promise<AuthState> {
   const fullName = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
@@ -31,8 +44,7 @@ export async function signup(
       data: {
         fullName,
         email,
-        // TODO: hash this before any real user signs up. It is plain text for now.
-        passwordHash: password,
+        passwordHash: await hashPassword(password),
       },
     });
   } catch (error) {
@@ -43,18 +55,36 @@ export async function signup(
     ) {
       return { error: "An account with this email already exists." };
     }
-    // Log only the code: Prisma's messages can include the submitted values.
-    console.error(
-      "Signup failed:",
-      error instanceof Prisma.PrismaClientKnownRequestError
-        ? error.code
-        : error instanceof Error
-          ? error.name
-          : "unknown error",
-    );
+    logFailure("Signup failed:", error);
     return { error: "Something went wrong. Please try again." };
   }
 
   // Outside the try block because redirect() works by throwing.
+  redirect("/calculator");
+}
+
+export async function login(
+  _previousState: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const password = String(formData.get("password") ?? "");
+
+  if (!email || !password) {
+    return { error: "Please enter your email and password." };
+  }
+
+  try {
+    const user = await prisma.user.findUnique({ where: { email } });
+    if (!(await verifyPassword(password, user?.passwordHash))) {
+      // Same message either way, so it doesn't reveal which emails exist.
+      return { error: "Incorrect email or password." };
+    }
+  } catch (error) {
+    logFailure("Login failed:", error);
+    return { error: "Something went wrong. Please try again." };
+  }
+
+  // TODO: create a session here so the user stays logged in.
   redirect("/calculator");
 }
