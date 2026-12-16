@@ -1,10 +1,13 @@
+"use client";
+
+import { startTransition, useActionState } from "react";
 import { cn } from "cn";
 
+import { signup } from "@/app/actions";
 import {
   authCardClass,
   authInputClass,
   authPrimaryButtonClass,
-  authSecondaryButtonClass,
   authSwitchClass,
 } from "@/components/auth-form-styles";
 import { Button } from "@/components/ui/button";
@@ -21,8 +24,22 @@ export function SignupForm({
   onSignInClick,
   ...props
 }: React.ComponentProps<"form"> & { onSignInClick?: () => void }) {
+  const [state, formAction, pending] = useActionState(signup, null);
+
+  // Submitted by hand rather than with <form action>, which would clear every
+  // field when the action returns an error.
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => formAction(formData));
+  }
+
   return (
-    <form className={cn(authCardClass, className)} {...props}>
+    <form
+      className={cn(authCardClass, className)}
+      {...props}
+      onSubmit={handleSubmit}
+    >
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold text-[#302619]">
@@ -36,6 +53,8 @@ export function SignupForm({
           <FieldLabel htmlFor="name">Full Name</FieldLabel>
           <Input
             id="name"
+            name="name"
+            autoComplete="name"
             type="text"
             placeholder="John Doe"
             required
@@ -46,6 +65,8 @@ export function SignupForm({
           <FieldLabel htmlFor="email">Email</FieldLabel>
           <Input
             id="email"
+            name="email"
+            autoComplete="email"
             type="email"
             placeholder="m@example.com"
             required
@@ -60,6 +81,9 @@ export function SignupForm({
           <FieldLabel htmlFor="password">Password</FieldLabel>
           <Input
             id="password"
+            name="password"
+            autoComplete="new-password"
+            minLength={8}
             type="password"
             required
             className={authInputClass}
@@ -72,6 +96,8 @@ export function SignupForm({
           <FieldLabel htmlFor="confirm-password">Confirm Password</FieldLabel>
           <Input
             id="confirm-password"
+            name="confirm-password"
+            autoComplete="new-password"
             type="password"
             required
             className={authInputClass}
@@ -79,8 +105,17 @@ export function SignupForm({
           <FieldDescription>Please confirm your password.</FieldDescription>
         </Field>
         <Field>
-          <Button type="submit" className={authPrimaryButtonClass}>
-            Create Account
+          {state?.error && (
+            <p role="alert" className="text-sm font-semibold text-[#7A1F12]">
+              {state.error}
+            </p>
+          )}
+          <Button
+            type="submit"
+            disabled={pending}
+            className={authPrimaryButtonClass}
+          >
+            {pending ? "Creating account..." : "Create Account"}
           </Button>
 
           <FieldDescription className="text-center">
