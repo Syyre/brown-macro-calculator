@@ -1,5 +1,9 @@
+"use client";
+
+import { startTransition, useActionState } from "react";
 import { cn } from "cn";
 
+import { login } from "@/app/actions";
 import {
   authCardClass,
   authInputClass,
@@ -14,15 +18,28 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import Link from "next/link";
 
 export function LoginForm({
   className,
   onSignUpClick,
   ...props
 }: React.ComponentProps<"form"> & { onSignUpClick?: () => void }) {
+  const [state, formAction, pending] = useActionState(login, null);
+
+  // Submitted by hand rather than with <form action>, which would clear every
+  // field when the action returns an error.
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => formAction(formData));
+  }
+
   return (
-    <form className={cn(authCardClass, className)} {...props}>
+    <form
+      className={cn(authCardClass, className)}
+      {...props}
+      onSubmit={handleSubmit}
+    >
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold text-[#302619]">
@@ -36,6 +53,8 @@ export function LoginForm({
           <FieldLabel htmlFor="email">Email</FieldLabel>
           <Input
             id="email"
+            name="email"
+            autoComplete="email"
             type="email"
             placeholder="m@example.com"
             required
@@ -54,18 +73,25 @@ export function LoginForm({
           </div>
           <Input
             id="password"
+            name="password"
+            autoComplete="current-password"
             type="password"
             required
             className={authInputClass}
           />
         </Field>
         <Field>
+          {state?.error && (
+            <p role="alert" className="text-sm font-semibold text-[#7A1F12]">
+              {state.error}
+            </p>
+          )}
           <Button
             type="submit"
+            disabled={pending}
             className={authPrimaryButtonClass}
-            render={<Link href="/calculator" />}
           >
-            Login
+            {pending ? "Logging in..." : "Login"}
           </Button>
 
           <FieldDescription className="text-center">

@@ -27,14 +27,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={` ${quicksand.variable} h-full antialiased`}>
-      <header className="w-full text-center">
-        <h1 className="text-5xl font-medium tracking-wide text-[#F8F5EF] md:text-6xl pt-16">
-          Brown Macro Calculator
-        </h1>
-        <body className="min-h-screen flex flex-col bg-[#254F3D] text-[#F8F5EF]">
-          {children}
-        </body>
-      </header>
+      <body className="min-h-screen flex flex-col bg-[#254F3D] text-center text-[#F8F5EF]">
+        <header className="w-full">
+          <h1 className="text-5xl font-medium tracking-wide text-[#F8F5EF] md:text-6xl pt-16">
+            Brown Macro Calculator
+          </h1>
+        </header>
+        {children}
+      </body>
     </html>
   );
 }
